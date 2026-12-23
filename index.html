@@ -3,83 +3,104 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MOTOVIA AI transforms vehicle photos and videos into cinematic experiences.">
-  <title>MOTOVIA AI — Transform Your Ride</title>
+  <meta name="theme-color" content="#070b12">
+  <meta name="description" content="MOTOVIA AI — transform motorcycle and vehicle photos into cinematic worlds.">
+  <title>MOTOVIA AI — Transform Your Ride. Redefine Your World.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="MOTOVIA AI home"><span class="brand-mark">M</span><span>MOTOVIA <b>AI</b></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-    <nav id="nav">
-      <a href="#how">How it works</a><a href="#styles">Styles</a><a href="#pricing">Pricing</a>
-      <a class="nav-cta" href="#studio">Try the demo</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="MOTOVIA AI home">
+      <span class="brand-symbol">M</span><span class="brand-name">MOTOVIA<span>AI</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="nav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#styles">Explore</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      <a class="nav-login" href="#studio">Sign in</a><a class="nav-cta" href="#studio">Start creating <span>↗</span></a>
     </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">AI-POWERED VEHICLE VISUALS</p>
-        <h1>TURN EVERY RIDE INTO A <span>CINEMATIC EXPERIENCE.</span></h1>
-        <p class="lead">Transform your motorcycle or vehicle photos and videos into striking new worlds. Your ride. Your vision. A whole new scene.</p>
-        <div class="hero-actions"><a class="button primary" href="#studio">Explore the demo</a><a class="button secondary" href="#how">See how it works</a></div>
-        <p class="fine">A product prototype — AI rendering and payments are not connected yet.</p>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> AI-POWERED CINEMATIC CREATION</div>
+        <h1>YOUR RIDE.<br> A WHOLE NEW <span>WORLD.</span></h1>
+        <p class="hero-lead">Turn your motorcycle and vehicle visuals into cinematic experiences. Imagine a new scene, choose your style, and bring your vision to life.</p>
+        <div class="hero-buttons"><a class="button button-primary" href="#studio">Explore the studio <span>↗</span></a><a class="button button-ghost" href="#how"><span class="play-icon">▶</span> See how it works</a></div>
+        <div class="hero-proof"><span>01</span><p>MADE FOR THE LOVE OF THE RIDE</p><i></i><p>BUILT FOR YOUR IMAGINATION</p></div>
       </div>
-      <div class="hero-art" aria-label="Abstract futuristic motorcycle-inspired artwork">
-        <div class="orb orb-one"></div><div class="orb orb-two"></div>
-        <div class="road"></div><div class="bike-silhouette"><span></span></div>
-        <div class="art-caption"><span>01 / MOTOVIA EXPERIENCE</span><b>REIMAGINE THE ROAD</b></div>
+      <div class="hero-visual" role="img" aria-label="Stylized cinematic motorcycle scene at night">
+        <div class="visual-grid"></div><div class="moon-glow"></div><div class="cityline"></div>
+        <div class="light-trail trail-a"></div><div class="light-trail trail-b"></div>
+        <div class="motorcycle-art"><div class="wheel wheel-front"></div><div class="wheel wheel-back"></div><div class="bike-body"></div><div class="bike-tank"></div><div class="bike-seat"></div><div class="bike-fork"></div><div class="bike-light"></div></div>
+        <div class="visual-label label-top"><span>SCENE / 001</span><b>AFTER DARK</b></div>
+        <div class="visual-label label-bottom"><span>IMAGINE WHAT'S NEXT</span><b>01 — 05</b></div>
+        <div class="visual-tag">MOTOVIA <strong>AI</strong></div>
+      </div>
+      <div class="hero-bottom"><span>TRANSFORM YOUR RIDE. REDEFINE YOUR WORLD.</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="intro section-wrap" id="how">
+      <div class="section-kicker">01 / THE EXPERIENCE</div>
+      <div class="intro-grid"><h2>Not just a vehicle.<br><span>A point of view.</span></h2><p>Every ride has a story. MOTOVIA AI is being built to help you express yours through cinematic environments, bold visual styles, and creative transformations.</p></div>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><div class="step-icon">↥</div><h3>Bring your ride</h3><p>Start with a photo or video of your motorcycle or vehicle.</p></article>
+        <article class="step-card"><span class="step-number">02</span><div class="step-icon">✳</div><h3>Choose your world</h3><p>Explore visual directions, environments, and cinematic moods.</p></article>
+        <article class="step-card"><span class="step-number">03</span><div class="step-icon">↗</div><h3>Create your vision</h3><p>Our planned AI workflow will transform your idea into a shareable visual.</p></article>
       </div>
     </section>
 
-    <section class="section" id="how">
-      <p class="eyebrow">SIMPLE BY DESIGN</p><h2>Your vehicle. A new world.</h2>
-      <div class="steps">
-        <article><span>01</span><h3>Upload</h3><p>Choose a clear photo or video of your vehicle.</p></article>
-        <article><span>02</span><h3>Choose a style</h3><p>Select a cinematic environment and visual direction.</p></article>
-        <article><span>03</span><h3>Create</h3><p>Generate and download a transformed visual when AI rendering is connected.</p></article>
+    <section class="explore-section section-wrap" id="styles">
+      <div class="section-kicker">02 / EXPLORE THE POSSIBILITIES</div>
+      <div class="section-heading"><div><h2>Where will you<br><span>take your ride?</span></h2></div><p>Five starting points. Countless ways to see the road differently.</p></div>
+      <div class="style-gallery">
+        <button class="scene-card scene-city" data-style="Futuristic City" type="button"><span class="scene-index">01 / URBAN</span><b>Futuristic<br>City</b><span class="scene-arrow">↗</span></button>
+        <button class="scene-card scene-snow" data-style="Snow Mountains" type="button"><span class="scene-index">02 / WILD</span><b>Snow<br>Mountains</b><span class="scene-arrow">↗</span></button>
+        <button class="scene-card scene-desert" data-style="Desert Adventure" type="button"><span class="scene-index">03 / OPEN</span><b>Desert<br>Adventure</b><span class="scene-arrow">↗</span></button>
+        <button class="scene-card scene-neon" data-style="Neon Night" type="button"><span class="scene-index">04 / AFTER HOURS</span><b>Neon<br>Night</b><span class="scene-arrow">↗</span></button>
+        <button class="scene-card scene-road" data-style="Cinematic Roads" type="button"><span class="scene-index">05 / FREEDOM</span><b>Cinematic<br>Roads</b><span class="scene-arrow">↗</span></button>
       </div>
     </section>
 
-    <section class="section styles-section" id="styles">
-      <p class="eyebrow">FIND YOUR SCENE</p><h2>Choose your next destination.</h2>
-      <div class="style-grid">
-        <div class="style-card city"><span>01</span><b>Futuristic City</b></div>
-        <div class="style-card snow"><span>02</span><b>Snow Mountains</b></div>
-        <div class="style-card desert"><span>03</span><b>Desert Adventure</b></div>
-        <div class="style-card neon"><span>04</span><b>Neon Night</b></div>
-        <div class="style-card roadtrip"><span>05</span><b>Cinematic Roads</b></div>
+    <section class="studio-section section-wrap" id="studio">
+      <div class="studio-copy"><div class="section-kicker">03 / MOTOVIA STUDIO</div><h2>Your next scene<br><span>starts here.</span></h2><p>Try the interactive front-end preview. Select a vehicle image or video, choose a scene, and prepare your creative concept.</p><div class="prototype-note"><span>i</span><p><strong>Prototype preview</strong><br>Media stays in your browser. AI rendering, accounts, and payments are not connected yet.</p></div></div>
+      <div class="studio-panel">
+        <div class="panel-heading"><div><span>CREATIVE WORKSPACE</span><h3>Build your scene</h3></div><span class="demo-pill">DEMO MODE</span></div>
+        <label class="upload-area" for="mediaInput"><span class="upload-plus">＋</span><strong>Drop your ride in here</strong><small>or tap to browse · JPG, PNG, WEBP, MP4, MOV</small><input id="mediaInput" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm"></label>
+        <div class="preview" id="preview"><div class="preview-placeholder"><span>✧</span><p>Your selected media will appear here</p></div></div>
+        <div class="studio-controls"><label>Choose a scene<select id="styleSelect"><option>Futuristic City</option><option>Snow Mountains</option><option>Desert Adventure</option><option>Neon Night</option><option>Cinematic Roads</option></select></label><label>Aspect ratio<select id="formatSelect"><option>Vertical 9:16</option><option>Landscape 16:9</option><option>Square 1:1</option></select></label></div>
+        <button class="button button-primary studio-submit" id="prepareBtn">Prepare my concept <span>→</span></button>
+        <p class="status" id="status" role="status" aria-live="polite">Ready when you are · Demo mode</p>
       </div>
     </section>
 
-    <section class="section studio-section" id="studio">
-      <div><p class="eyebrow">MOTOVIA STUDIO / PREVIEW</p><h2>Bring your ride into the frame.</h2><p class="muted">This prototype previews your selected file locally in your browser. It does not upload the file or generate an AI video yet.</p></div>
-      <div class="studio-card">
-        <label class="upload-box" for="mediaInput"><span class="upload-icon">＋</span><strong>Select a vehicle photo or video</strong><small>JPG, PNG, WEBP, MP4 or MOV</small><input id="mediaInput" type="file" accept="image/*,video/mp4,video/quicktime,video/webm"></label>
-        <div class="preview" id="preview"><span>Your preview will appear here</span></div>
-        <div class="controls">
-          <label>Visual style<select id="styleSelect"><option>Futuristic City</option><option>Snow Mountains</option><option>Desert Adventure</option><option>Neon Night</option><option>Cinematic Roads</option></select></label>
-          <label>Output format<select id="formatSelect"><option>Vertical 9:16</option><option>Landscape 16:9</option><option>Square 1:1</option></select></label>
-        </div>
-        <button class="button primary full" id="prepareBtn">Prepare my video</button>
-        <p class="status" id="status" role="status">Demo mode · No AI credits will be used.</p>
-      </div>
-    </section>
-
-    <section class="section pricing-section" id="pricing">
-      <p class="eyebrow">PLANNED PLANS</p><h2>Simple plans. More creative freedom.</h2>
-      <p class="muted">Illustrative pricing only. Final plans and included credits will depend on actual AI provider costs.</p>
+    <section class="pricing-section section-wrap" id="pricing">
+      <div class="section-kicker">04 / PLANNED MEMBERSHIPS</div>
+      <div class="section-heading"><h2>More room to<br><span>create.</span></h2><p>Early pricing concepts. Final plans and generation credits will be set after provider costs and output quality are validated.</p></div>
       <div class="pricing-grid">
-        <article><h3>Starter</h3><p class="price">$9<span>/month</span></p><p>For trying new looks and sharing your ride.</p></article>
-        <article class="featured"><div class="badge">POPULAR CONCEPT</div><h3>Creator</h3><p class="price">$19<span>/month</span></p><p>For creators building a consistent visual style.</p></article>
-        <article><h3>Pro</h3><p class="price">$39<span>/month</span></p><p>For frequent creators and growing projects.</p></article>
+        <article class="price-card"><span class="plan-label">FOR THE CURIOUS</span><h3>Starter</h3><p class="price">$9<span> / month</span></p><p class="plan-desc">A first step into cinematic creativity.</p><ul><li>Planned monthly credits</li><li>Core visual styles</li><li>Standard export options</li></ul><a href="#studio" class="plan-link">Explore the demo ↗</a></article>
+        <article class="price-card price-featured"><span class="plan-label">FOR THE CREATORS</span><span class="popular-tag">POPULAR CONCEPT</span><h3>Creator</h3><p class="price">$19<span> / month</span></p><p class="plan-desc">More creative space for your ideas.</p><ul><li>Planned expanded credits</li><li>All core visual styles</li><li>Priority workflow concept</li></ul><a href="#studio" class="plan-link">Explore the demo ↗</a></article>
+        <article class="price-card"><span class="plan-label">FOR THE PROS</span><h3>Pro</h3><p class="price">$39<span> / month</span></p><p class="plan-desc">Designed for frequent visual creators.</p><ul><li>Planned higher credit allowance</li><li>Advanced style concepts</li><li>Enhanced export options</li></ul><a href="#studio" class="plan-link">Explore the demo ↗</a></article>
       </div>
+      <p class="pricing-footnote">Prices are illustrative and are not currently available for purchase. No payment provider or subscription is active.</p>
     </section>
 
-    <section class="closing"><p class="eyebrow">YOUR RIDE, REIMAGINED</p><h2>Transform Your Ride.<br><span>Redefine Your World.</span></h2><a class="button primary" href="#studio">Try the preview</a></section>
+    <section class="faq-section section-wrap" id="faq">
+      <div class="section-kicker">05 / GOOD TO KNOW</div><div class="faq-layout"><h2>Questions,<br><span>answered.</span></h2><div class="faq-list">
+        <details><summary>What is MOTOVIA AI? <span>＋</span></summary><p>MOTOVIA AI is a product in development focused on helping people create cinematic vehicle visuals, starting with motorcycles.</p></details>
+        <details><summary>Can I generate a real AI video right now? <span>＋</span></summary><p>Not yet. The current website is an interactive front-end prototype. It can preview selected media locally, but it does not upload files or call an AI video service.</p></details>
+        <details><summary>Which files can I preview? <span>＋</span></summary><p>The demo accepts common image formats and selected video formats such as JPG, PNG, WEBP, MP4, MOV, and WEBM, subject to your browser's support.</p></details>
+        <details><summary>Are the displayed plans live? <span>＋</span></summary><p>No. Prices are planning examples only. Credits, final pricing, and payment options will be confirmed after testing AI provider costs.</p></details>
+      </div></div>
+    </section>
+
+    <section class="closing-cta"><div class="section-kicker">THE ROAD IS YOURS</div><h2>Imagine beyond<br><span>the ordinary.</span></h2><a class="button button-primary" href="#studio">Step into the studio ↗</a><p>TRANSFORM YOUR RIDE. REDEFINE YOUR WORLD.</p></section>
   </main>
-  <footer><a class="brand" href="#"><span class="brand-mark">M</span><span>MOTOVIA <b>AI</b></span></a><p>© 2026 MOTOVIA AI. Independent product concept.</p></footer>
+
+  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-symbol">M</span><span class="brand-name">MOTOVIA<span>AI</span></span></a><p>© 2026 MOTOVIA AI. An independent product in development.</p><a href="#home">BACK TO TOP ↑</a></footer>
   <script src="app.js"></script>
 </body>
 </html>
