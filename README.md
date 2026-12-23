@@ -7,21 +7,25 @@ A responsive front-end prototype for an AI-powered cinematic vehicle visual crea
 - Explore section with selectable cinematic scene concepts
 - Local image/video preview in the browser
 - Visual style and aspect-ratio selectors
-- Demo concept preparation status
+- No-cost demo workflow simulation: queued → processing → complete
 - FAQ and clearly labeled planned pricing concepts
 
 ## Important limitations
-This is **not yet an AI video generation application**. Selected media is previewed locally in the browser and is not uploaded to a server. There is no AI API integration, authentication, payment processing, credit ledger, or production storage. Pricing is illustrative and not available for purchase.
+This is **not yet an AI video generation application**. Selected media is previewed locally in the browser and is not uploaded to a server. The demo workflow is simulated; it does not generate or return a video. There is no active AI API, authentication, payment processing, credit ledger, durable job queue, or production storage. Pricing is illustrative and not available for purchase.
+
+## Backend foundation
+See functions/README.md. A Cloudflare Pages Function scaffold is intentionally disabled. The current preview is GitHub Pages, which does not execute Cloudflare Pages Functions.
+
+fal.ai is the intended first provider candidate, but no API calls are made and no API key is stored in this repository. Real generation will require funded provider credits and a secure server-side integration.
 
 ## Run locally
-Open `index.html` in a modern browser, or serve this folder with any static web server.
+Open index.html in a modern browser, or serve this folder with any static web server. Because the demo uses JavaScript modules, use a local web server rather than opening the file directly if your browser blocks modules.
 
 ## Next development milestones
-1. Review the interface on mobile and desktop.
-2. Validate demand and user expectations with potential users.
-3. Compare AI video providers by output quality, commercial terms, and per-render cost.
-4. Build a secure backend that keeps API keys server-side.
-5. Add upload validation, job queue, render status, and secure output storage.
-6. Add accounts, credits, payments, privacy policy, and terms before commercial launch.
+1. Validate the no-cost demo flow on mobile and desktop.
+2. Design secure upload and private storage.
+3. Add authentication, durable job queue, status persistence, and quotas.
+4. Add a server-only provider adapter with spending limits and error handling.
+5. Add credit accounting, payments, privacy policy, terms, and model-license review before commercial launch.
 
 Never put API keys or secrets in frontend JavaScript or a public repository.
