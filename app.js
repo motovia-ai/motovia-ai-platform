@@ -31,7 +31,52 @@
   let selectedFile = null;
   let isRunning = false;
 
-  function setStatus(message) { status.textContent = message; }
+  // Lightweight English / Indonesian interface translations. All preferences stay local.
+  const translations = {
+    "Home":"Beranda","Explore":"Jelajahi","How it works":"Cara kerja","Pricing":"Harga","FAQ":"FAQ","Account":"Akun","Sign in":"Masuk","Start creating":"Mulai berkarya","AI-POWERED CINEMATIC CREATION":"KREASI SINEMATIK BERBASIS AI",
+    "YOUR RIDE.":"KENDARAANMU."," A WHOLE NEW ":"DUNIA YANG","WORLD.":"BARU.","Turn your motorcycle and vehicle visuals into cinematic experiences. Imagine a new scene, choose your style, and bring your vision to life.":"Ubah visual motor dan kendaraanmu menjadi pengalaman sinematik. Bayangkan suasana baru, pilih gayamu, dan wujudkan kreativitasmu.",
+    "Explore the studio":"Jelajahi studio","See how it works":"Lihat cara kerjanya","MADE FOR THE LOVE OF THE RIDE":"DIBUAT UNTUK PECINTA BERKENDARA","BUILT FOR YOUR IMAGINATION":"DIBUAT UNTUK IMAJINASIMU","SCROLL TO EXPLORE ↓":"GULIR UNTUK MENJELAJAH ↓",
+    "01 / THE EXPERIENCE":"01 / PENGALAMAN","Not just a vehicle.":"Bukan sekadar kendaraan.","A point of view.":"Sebuah sudut pandang.","Every ride has a story. MOTOVIA AI is being built to help you express yours through cinematic environments, bold visual styles, and creative transformations.":"Setiap perjalanan punya cerita. MOTOVIA AI dikembangkan untuk membantumu mengekspresikannya melalui lingkungan sinematik, gaya visual berani, dan transformasi kreatif.",
+    "Bring your ride":"Pilih kendaraanmu","Start with a photo or video of your motorcycle or vehicle.":"Mulai dengan foto atau video motor atau kendaraanmu.","Choose your world":"Pilih duniamu","Explore visual directions, environments, and cinematic moods.":"Jelajahi arah visual, lingkungan, dan suasana sinematik.","Create your vision":"Wujudkan visimu","Our planned AI workflow will transform your idea into a shareable visual.":"Alur kerja AI yang direncanakan akan mengubah idemu menjadi visual yang siap dibagikan.",
+    "02 / EXPLORE THE POSSIBILITIES":"02 / JELAJAHI KEMUNGKINAN","Where will you":"Ke mana kamu akan","take your ride?":"membawa kendaraanmu?","Five starting points. Countless ways to see the road differently.":"Lima titik awal. Banyak cara untuk melihat jalan dengan cara berbeda.","Futuristic":"Kota","City":"Futuristik","Snow":"Pegunungan","Mountains":"Bersalju","Desert":"Petualangan","Adventure":"Gurun","Neon":"Malam","Night":"Neon","Cinematic":"Jalan","Roads":"Sinematik",
+    "03 / YOUR WORKSPACE":"03 / RUANG KERJAMU","Your creative":"Dasbor","dashboard.":"kreatifmu.","Track your demo activity and jump back into the studio.":"Pantau aktivitas demo dan kembali ke studio.","Open AI Video Studio":"Buka Studio Video AI","TOTAL JOBS":"TOTAL JOB","Saved in this browser":"Tersimpan di browser ini","COMPLETED":"SELESAI","Demo simulations":"Simulasi demo","PROCESSING":"DIPROSES","Current saved jobs":"Job tersimpan saat ini","AI CREDITS":"KREDIT AI","Not active":"Belum aktif","Real AI rendering is not connected":"Render AI sesungguhnya belum terhubung","Recent activity":"Aktivitas terbaru","View job history ↓":"Lihat riwayat job ↓","No demo activity yet. Complete a simulation to see it here.":"Belum ada aktivitas demo. Selesaikan simulasi untuk melihatnya di sini.","Dashboard data is stored locally on this device. Demo simulations do not use or consume real AI credits.":"Data dasbor disimpan secara lokal di perangkat ini. Simulasi demo tidak menggunakan kredit AI sungguhan.",
+    "04 / DEMO ACCOUNT":"04 / AKUN DEMO","Your account":"Akunmu","preferences.":"dan preferensi.","Personalize this demo on the current device.":"Atur demo ini di perangkat yang sedang digunakan.","LOCAL DEMO PROFILE":"PROFIL DEMO LOKAL","Demo profile · No account authentication":"Profil demo · Tanpa autentikasi akun","Display name":"Nama tampilan","Preferred language":"Bahasa pilihan","English":"Bahasa Inggris","Bahasa Indonesia":"Bahasa Indonesia","Preference only. The demo interface is currently displayed in English.":"Preferensi bahasa untuk antarmuka demo.","Appearance":"Tampilan","Dark":"Gelap","Light":"Terang","Save preferences":"Simpan preferensi","Sign out of demo":"Keluar dari demo","Preferences stay in this browser only.":"Preferensi hanya tersimpan di browser ini.","This is a local demo profile, not a registered account. No password, email, or personal account data is collected. Signing out clears only this demo profile; render job history remains saved.":"Ini adalah profil demo lokal, bukan akun terdaftar. Tidak ada kata sandi, email, atau data akun pribadi yang dikumpulkan. Keluar hanya menghapus profil demo; riwayat job tetap tersimpan.",
+    "03 / MOTOVIA STUDIO":"03 / STUDIO MOTOVIA","Your next scene":"Adegan berikutnya","starts here.":"dimulai di sini.","Try the interactive front-end preview. Select a vehicle image or video, choose a scene, and prepare your creative concept.":"Coba pratinjau interaktif. Pilih gambar atau video kendaraan, tentukan adegan, lalu siapkan konsep kreatifmu.","Prototype preview":"Pratinjau prototipe","Media stays in your browser. AI rendering, accounts, and payments are not connected yet.":"Media tetap berada di browser. Render AI, akun, dan pembayaran belum terhubung.","CREATIVE WORKSPACE":"RUANG KERJA KREATIF","Build your scene":"Bangun adeganmu","DEMO MODE":"MODE DEMO","Choose your ride media":"Pilih media kendaraanmu","JPG, PNG, WEBP, MP4, MOV, WEBM · up to 100 MB":"JPG, PNG, WEBP, MP4, MOV, WEBM · maksimal 100 MB","Browse files":"Pilih file","Your selected media will appear here":"Media yang kamu pilih akan muncul di sini","Replace":"Ganti","Remove":"Hapus","Choose a scene":"Pilih adegan","Aspect ratio":"Rasio aspek","Prepare my concept":"Siapkan konsepkku","Ready when you are · Demo mode":"Siap kapan saja · Mode demo","LOCAL ACTIVITY":"AKTIVITAS LOKAL","Render Job History":"Riwayat Job Render","Clear history":"Hapus riwayat","Search jobs":"Cari job","Search Job ID or file name":"Cari ID Job atau nama file","Status":"Status","All statuses":"Semua status","Complete":"Selesai","Processing":"Diproses","Queued":"Dalam antrean","Failed":"Gagal","Sort":"Urutkan","Newest first":"Terbaru","Oldest first":"Terlama","Saved only in this browser. This list contains demo metadata, not uploaded media or generated videos.":"Hanya tersimpan di browser ini. Daftar ini berisi metadata demo, bukan media yang diunggah atau video hasil generasi.",
+    "04 / PLANNED MEMBERSHIPS":"04 / RENCANA PAKET","More room to":"Lebih banyak ruang untuk","create.":"berkreasi.","Early pricing concepts. Final plans and generation credits will be set after provider costs and output quality are validated.":"Konsep harga awal. Paket final dan kredit generasi ditentukan setelah biaya penyedia dan kualitas hasil diuji.","FOR THE CURIOUS":"UNTUK PEMULA","FOR THE CREATORS":"UNTUK KREATOR","FOR THE PROS":"UNTUK PROFESIONAL","POPULAR CONCEPT":"KONSEP POPULER","A first step into cinematic creativity.":"Langkah awal menuju kreativitas sinematik.","More creative space for your ideas.":"Ruang lebih luas untuk ide kreatifmu.","Designed for frequent visual creators.":"Dirancang untuk kreator visual aktif.","Planned monthly credits":"Rencana kredit bulanan","Core visual styles":"Gaya visual utama","Standard export options":"Opsi ekspor standar","Planned expanded credits":"Rencana kredit lebih besar","All core visual styles":"Semua gaya visual utama","Priority workflow concept":"Konsep alur kerja prioritas","Planned higher credit allowance":"Rencana alokasi kredit lebih tinggi","Advanced style concepts":"Konsep gaya lanjutan","Enhanced export options":"Opsi ekspor lebih lengkap","Explore the demo ↗":"Jelajahi demo ↗","Prices are illustrative and are not currently available for purchase. No payment provider or subscription is active.":"Harga hanya ilustrasi dan belum tersedia untuk dibeli. Belum ada penyedia pembayaran atau langganan yang aktif.",
+    "05 / GOOD TO KNOW":"05 / INFORMASI","Questions,":"Pertanyaan,","answered.":"terjawab.","What is MOTOVIA AI?":"Apa itu MOTOVIA AI?","Can I generate a real AI video right now?":"Apakah saya bisa membuat video AI sungguhan sekarang?","Which files can I preview?":"File apa yang bisa saya pratinjau?","Are the displayed plans live?":"Apakah paket yang ditampilkan sudah aktif?","MOTOVIA AI is a product in development focused on helping people create cinematic vehicle visuals, starting with motorcycles.":"MOTOVIA AI adalah produk yang sedang dikembangkan untuk membantu pengguna membuat visual kendaraan sinematik, dimulai dari sepeda motor.","Not yet. The current website is an interactive front-end prototype. It can preview selected media locally, but it does not upload files or call an AI video service.":"Belum. Situs saat ini adalah prototipe antarmuka interaktif. Situs dapat menampilkan pratinjau media secara lokal, tetapi tidak mengunggah file atau memanggil layanan video AI.","The demo accepts common image formats and selected video formats such as JPG, PNG, WEBP, MP4, MOV, and WEBM, subject to your browser's support.":"Demo menerima format gambar umum dan format video tertentu seperti JPG, PNG, WEBP, MP4, MOV, dan WEBM, bergantung pada dukungan browser.","No. Prices are planning examples only. Credits, final pricing, and payment options will be confirmed after testing AI provider costs.":"Belum. Harga hanya contoh perencanaan. Kredit, harga final, dan opsi pembayaran akan ditentukan setelah pengujian biaya penyedia AI.",
+    "THE ROAD IS YOURS":"JALAN ADA DI TANGANMU","Imagine beyond":"Bayangkan melampaui","the ordinary.":"yang biasa.","Step into the studio ↗":"Masuk ke studio ↗","TRANSFORM YOUR RIDE. REDEFINE YOUR WORLD.":"UBAH KENDARAANMU. DEFINISIKAN DUNIAMU.","An independent product in development.":"Produk independen yang sedang dikembangkan.","BACK TO TOP ↑":"KEMBALI KE ATAS ↑"
+  };
+  const originalText = new WeakMap();
+  function applyLanguage(language) {
+    const isIndonesian = language === "id";
+    document.documentElement.lang = isIndonesian ? "id" : "en";
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+      const base = originalText.get(node);
+      const trimmed = base.trim();
+      if (!trimmed) continue;
+      const translated = isIndonesian ? translations[trimmed] : null;
+      if (translated) node.nodeValue = base.replace(trimmed, translated);
+      else if (!isIndonesian) node.nodeValue = base;
+    }
+    document.querySelectorAll("[placeholder]").forEach(el => {
+      if (!el.dataset.originalPlaceholder) el.dataset.originalPlaceholder = el.placeholder;
+      el.placeholder = isIndonesian ? (translations[el.dataset.originalPlaceholder] || el.dataset.originalPlaceholder) : el.dataset.originalPlaceholder;
+    });
+    document.querySelectorAll("[aria-label]").forEach(el => {
+      if (!el.dataset.originalAria) el.dataset.originalAria = el.getAttribute("aria-label");
+      el.setAttribute("aria-label", isIndonesian ? (translations[el.dataset.originalAria] || el.dataset.originalAria) : el.dataset.originalAria);
+    });
+  }
+  const languageObserver = new MutationObserver(() => {
+    const language = readDemoProfile().language || "en";
+    if (language === "id") applyLanguage("id");
+  });
+  languageObserver.observe(document.body, { childList: true, subtree: true });
+
+  function setStatus(message) { status.textContent = (readDemoProfile().language === "id" ? (translations[message] || message) : message); }
   function readJobHistory() {
     try {
       const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
@@ -55,6 +100,7 @@
     accountGreeting.textContent = name;
     accountAvatar.textContent = (name.trim().charAt(0) || "M").toUpperCase();
     applyAppearance(profile.appearance || "dark");
+    applyLanguage(profile.language || "en");
   }
   settingsForm.addEventListener("submit", event => {
     event.preventDefault();
@@ -66,7 +112,7 @@
     try {
       localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
       renderDemoProfile();
-      settingsStatus.textContent = "Preferences saved on this device.";
+      settingsStatus.textContent = profile.language === "id" ? "Preferensi berhasil disimpan di perangkat ini." : "Preferences saved on this device.";
     } catch (error) {
       settingsStatus.textContent = "Could not save preferences in this browser.";
     }
