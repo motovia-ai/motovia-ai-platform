@@ -7,6 +7,10 @@
   const historyList = document.getElementById("jobHistoryList");
   const historyCount = document.getElementById("historyCount");
   const clearHistoryBtn = document.getElementById("clearJobHistory");
+  const historySearch = document.getElementById("historySearch");
+  const historyStatus = document.getElementById("historyStatus");
+  const historySort = document.getElementById("historySort");
+  const historyResults = document.getElementById("historyResults");
   const HISTORY_KEY = "motovia_demo_job_history_v1";
   const styleSelect = document.getElementById("styleSelect");
   const prepareBtn = document.getElementById("prepareBtn");
@@ -26,9 +30,18 @@
     } catch (error) { return []; }
   }
   function renderJobHistory() {
-    const jobs = readJobHistory();
-    historyCount.textContent = String(jobs.length);
+    const allJobs = readJobHistory();
+    historyCount.textContent = String(allJobs.length);
+    const query = historySearch.value.trim().toLowerCase();
+    const wantedStatus = historyStatus.value;
+    let jobs = allJobs.filter(job => {
+      const matchesQuery = !query || String(job.id || "").toLowerCase().includes(query) || String(job.fileName || "").toLowerCase().includes(query);
+      const matchesStatus = wantedStatus === "all" || String(job.state || "").toLowerCase() === wantedStatus;
+      return matchesQuery && matchesStatus;
+    });
+    jobs.sort((a, b) => historySort.value === "oldest" ? new Date(a.createdAt) - new Date(b.createdAt) : new Date(b.createdAt) - new Date(a.createdAt));
     historyList.replaceChildren();
+    historyResults.textContent = "Showing " + jobs.length + " of " + allJobs.length + " saved jobs.";
     if (!jobs.length) {
       const empty = document.createElement("p");
       empty.className = "history-empty";
@@ -83,9 +96,19 @@
         viewButton.textContent = opening ? "Hide details" : "View details";
         viewButton.setAttribute("aria-expanded", String(opening));
       });
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "history-delete";
+      deleteButton.textContent = "Delete";
+      deleteButton.setAttribute("aria-label", "Delete job " + job.id);
+      deleteButton.addEventListener("click", () => {
+        const remaining = readJobHistory().filter(item => item.id !== job.id);
+        try { localStorage.setItem(HISTORY_KEY, JSON.stringify(remaining)); renderJobHistory(); setStatus("Selected demo job removed from this browser."); }
+        catch (error) { setStatus("Could not update browser job history."); }
+      });
       const actions = document.createElement("div");
       actions.className = "history-actions";
-      actions.append(badge, viewButton);
+      actions.append(badge, viewButton, deleteButton);
       row.append(details, actions);
       historyList.append(row, detailPanel);
     });
@@ -165,6 +188,7 @@
       setStatus("Demo job history cleared from this browser.");
     } catch (error) { setStatus("Could not clear browser history storage."); }
   });
+  [historySearch, historyStatus, historySort].forEach(control => control.addEventListener(control === historySearch ? "input" : "change", renderJobHistory));
   renderJobHistory();
 
   // Local-only mock job lifecycle. No network request, upload, or AI provider call.
