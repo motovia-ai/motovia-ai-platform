@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <header class="site-header">
@@ -81,7 +81,14 @@
             <div><span>LOCAL ACTIVITY</span><h4 id="jobHistoryTitle">Render Job History <small id="historyCount">0</small></h4></div>
             <button type="button" id="clearJobHistory">Clear history</button>
           </div>
-          <div id="jobHistoryList" class="history-list" aria-live="polite"></div>
+          <div class="history-tools">
+<label class="history-search-label">Search jobs<input id="historySearch" type="search" placeholder="Search Job ID or file name"></label>
+<div class="history-filter-row">
+<label>Status<select id="historyStatus"><option value="all">All statuses</option><option value="complete">Complete</option><option value="processing">Processing</option><option value="queued">Queued</option><option value="failed">Failed</option></select></label>
+<label>Sort<select id="historySort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+</div></div>
+<div id="jobHistoryList" class="history-list" aria-live="polite"></div>
+<p class="history-results" id="historyResults" aria-live="polite"></p>
           <p class="history-note">Saved only in this browser. This list contains demo metadata, not uploaded media or generated videos.</p>
         </section>
       </div>
@@ -111,6 +118,6 @@
   </main>
 
   <footer class="site-footer"><a class="brand" href="#home"><span class="brand-symbol">M</span><span class="brand-name">MOTOVIA<span>AI</span></span></a><p>© 2026 MOTOVIA AI. An independent product in development.</p><a href="#home">BACK TO TOP ↑</a></footer>
-  <script defer src="app.js?v=7"></script>
+  <script defer src="app.js?v=8"></script>
 </body>
 </html>
