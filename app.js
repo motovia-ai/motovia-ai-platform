@@ -1,106 +1,113 @@
-import { simulateRender } from "./mock-render.js";
+// MOTOVIA AI demo frontend — classic script for broader Android browser compatibility.
+(() => {
+  const input = document.getElementById("mediaInput");
+  const chooseMediaBtn = document.getElementById("chooseMedia");
+  const preview = document.getElementById("preview");
+  const status = document.getElementById("status");
+  const styleSelect = document.getElementById("styleSelect");
+  const prepareBtn = document.getElementById("prepareBtn");
+  const mediaDetails = document.getElementById("mediaDetails");
+  const fileName = document.getElementById("fileName");
+  const fileMeta = document.getElementById("fileMeta");
+  const replaceBtn = document.getElementById("replaceMedia");
+  const removeBtn = document.getElementById("removeMedia");
+  let currentUrl = null;
+  let selectedFile = null;
+  let isRunning = false;
 
-const input = document.getElementById("mediaInput");
-const chooseMediaBtn = document.getElementById("chooseMedia");
-const preview = document.getElementById("preview");
-const status = document.getElementById("status");
-const styleSelect = document.getElementById("styleSelect");
-const prepareBtn = document.getElementById("prepareBtn");
-const mediaDetails = document.getElementById("mediaDetails");
-const fileName = document.getElementById("fileName");
-const fileMeta = document.getElementById("fileMeta");
-const replaceBtn = document.getElementById("replaceMedia");
-const removeBtn = document.getElementById("removeMedia");
-let currentUrl = null;
-let selectedFile = null;
-let isRunning = false;
+  function setStatus(message) { status.textContent = message; }
+  function formatBytes(bytes) {
+    if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+  }
+  function clearMedia(message = "Media removed. Choose another file whenever you're ready.") {
+    if (currentUrl) URL.revokeObjectURL(currentUrl);
+    currentUrl = null;
+    selectedFile = null;
+    input.value = "";
+    mediaDetails.hidden = true;
+    preview.innerHTML = '<div class="preview-placeholder"><span>✧</span><p>Your selected media will appear here</p></div>';
+    setStatus(message);
+  }
+  function showMedia(file) {
+    if (currentUrl) URL.revokeObjectURL(currentUrl);
+    currentUrl = URL.createObjectURL(file);
+    selectedFile = file;
+    preview.replaceChildren();
+    const isVideo = file.type.startsWith("video/");
+    const media = document.createElement(isVideo ? "video" : "img");
+    media.src = currentUrl;
+    media.alt = "Local preview of selected vehicle media";
+    if (isVideo) { media.controls = true; media.muted = true; media.playsInline = true; }
+    preview.appendChild(media);
+    fileName.textContent = file.name;
+    fileMeta.textContent = (isVideo ? "Video" : "Image") + " · " + formatBytes(file.size) + " · Stored only on this device";
+    mediaDetails.hidden = false;
+    setStatus("Media ready. Choose a scene and prepare the demo concept.");
+  }
 
-function setStatus(message) { status.textContent = message; }
-function formatBytes(bytes) {
-  if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + " KB";
-  return (bytes / (1024 * 1024)).toFixed(1) + " MB";
-}
-function clearMedia(message = "Media removed. Choose another file whenever you're ready.") {
-  if (currentUrl) URL.revokeObjectURL(currentUrl);
-  currentUrl = null;
-  selectedFile = null;
-  input.value = "";
-  mediaDetails.hidden = true;
-  preview.innerHTML = '<div class="preview-placeholder"><span>✧</span><p>Your selected media will appear here</p></div>';
-  setStatus(message);
-}
-function showMedia(file) {
-  if (currentUrl) URL.revokeObjectURL(currentUrl);
-  currentUrl = URL.createObjectURL(file);
-  selectedFile = file;
-  preview.replaceChildren();
-  const isVideo = file.type.startsWith("video/");
-  const media = document.createElement(isVideo ? "video" : "img");
-  media.src = currentUrl;
-  media.alt = "Local preview of selected vehicle media";
-  if (isVideo) { media.controls = true; media.muted = true; media.playsInline = true; }
-  preview.appendChild(media);
-  fileName.textContent = file.name;
-  fileMeta.textContent = (isVideo ? "Video" : "Image") + " · " + formatBytes(file.size) + " · Stored only on this device";
-  mediaDetails.hidden = false;
-  setStatus("Media ready. Choose a scene and prepare the demo concept.");
-}
-chooseMediaBtn.addEventListener("click", () => input.click());
-input.addEventListener("change", () => {
-  const file = input.files && input.files[0];
-  if (!file) return;
-  const allowed = ["image/jpeg", "image/png", "image/webp", "video/mp4", "video/quicktime", "video/webm"];
-  if (!allowed.includes(file.type)) {
-    input.value = "";
-    setStatus("Unsupported file type. Choose JPG, PNG, WEBP, MP4, MOV, or WEBM.");
-    return;
-  }
-  if (file.size > 100 * 1024 * 1024) {
-    input.value = "";
-    setStatus("File is larger than 100 MB. Choose a smaller file.");
-    return;
-  }
-  showMedia(file);
-});
-replaceBtn.addEventListener("click", () => input.click());
-removeBtn.addEventListener("click", () => clearMedia());
-prepareBtn.addEventListener("click", async () => {
-  if (!selectedFile) { setStatus("Please choose a vehicle photo or video first."); input.focus(); return; }
-  if (isRunning) return;
-  isRunning = true;
-  prepareBtn.disabled = true;
-  prepareBtn.setAttribute("aria-busy", "true");
-  try {
-    await simulateRender({
-      scene: styleSelect.value,
-      format: document.getElementById("formatSelect").value,
-      onStage: (stage) => setStatus(stage.message)
-    });
-  } finally {
-    isRunning = false;
-    prepareBtn.disabled = false;
-    prepareBtn.removeAttribute("aria-busy");
-  }
-});
-document.querySelectorAll(".scene-card").forEach((card) => {
-  card.addEventListener("click", () => {
-    styleSelect.value = card.dataset.style;
-    document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
-    setStatus("Scene selected: " + styleSelect.value + ". Add your media to run the demo simulation.");
+  // Use a normal, user-initiated click handler; no module imports are required.
+  chooseMediaBtn.addEventListener("click", () => input.click());
+  replaceBtn.addEventListener("click", () => input.click());
+  input.addEventListener("change", () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const allowed = ["image/jpeg", "image/png", "image/webp", "video/mp4", "video/quicktime", "video/webm"];
+    if (!allowed.includes(file.type)) {
+      input.value = "";
+      setStatus("Unsupported file type. Choose JPG, PNG, WEBP, MP4, MOV, or WEBM.");
+      return;
+    }
+    if (file.size > 100 * 1024 * 1024) {
+      input.value = "";
+      setStatus("File is larger than 100 MB. Choose a smaller file.");
+      return;
+    }
+    showMedia(file);
   });
-});
-const menuToggle = document.getElementById("menuToggle");
-const nav = document.getElementById("nav");
-menuToggle.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-});
-document.querySelectorAll("#nav a").forEach((link) => {
-  link.addEventListener("click", () => {
+  removeBtn.addEventListener("click", () => clearMedia());
+
+  prepareBtn.addEventListener("click", async () => {
+    if (!selectedFile) { setStatus("Please choose a vehicle photo or video first."); return; }
+    if (isRunning) return;
+    isRunning = true;
+    prepareBtn.disabled = true;
+    prepareBtn.setAttribute("aria-busy", "true");
+    const stages = [
+      "Preparing your selected media…",
+      "Applying the " + styleSelect.value + " concept…",
+      "Demo simulation complete. No AI video was generated."
+    ];
+    try {
+      for (const message of stages) {
+        setStatus(message);
+        await new Promise(resolve => setTimeout(resolve, 850));
+      }
+    } finally {
+      isRunning = false;
+      prepareBtn.disabled = false;
+      prepareBtn.removeAttribute("aria-busy");
+    }
+  });
+
+  document.querySelectorAll(".scene-card").forEach(card => {
+    card.addEventListener("click", () => {
+      styleSelect.value = card.dataset.style;
+      document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
+      setStatus("Scene selected: " + styleSelect.value + ". Add your media to run the demo simulation.");
+    });
+  });
+  const menuToggle = document.getElementById("menuToggle");
+  const nav = document.getElementById("nav");
+  menuToggle.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+  });
+  document.querySelectorAll("#nav a").forEach(link => link.addEventListener("click", () => {
     nav.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Open navigation");
-  });
-});
-window.addEventListener("beforeunload", () => { if (currentUrl) URL.revokeObjectURL(currentUrl); });
+  }));
+  window.addEventListener("beforeunload", () => { if (currentUrl) URL.revokeObjectURL(currentUrl); });
+})();
