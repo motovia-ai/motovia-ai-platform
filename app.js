@@ -1,6 +1,7 @@
 import { simulateRender } from "./mock-render.js";
 
 const input = document.getElementById("mediaInput");
+const chooseMediaBtn = document.getElementById("chooseMedia");
 const preview = document.getElementById("preview");
 const status = document.getElementById("status");
 const styleSelect = document.getElementById("styleSelect");
@@ -44,6 +45,7 @@ function showMedia(file) {
   mediaDetails.hidden = false;
   setStatus("Media ready. Choose a scene and prepare the demo concept.");
 }
+chooseMediaBtn.addEventListener("click", () => input.click());
 input.addEventListener("change", () => {
   const file = input.files && input.files[0];
   if (!file) return;
