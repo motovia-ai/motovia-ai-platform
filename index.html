@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <header class="site-header">
@@ -65,7 +65,20 @@
       </div>
     </section>
 
-    <section class="studio-section section-wrap" id="studio">
+    <section class="dashboard-section section-wrap" id="dashboard">
+  <div class="section-kicker">03 / YOUR WORKSPACE</div>
+  <div class="dashboard-heading"><div><h2>Your creative<br><span>dashboard.</span></h2><p>Track your demo activity and jump back into the studio.</p></div><a class="dashboard-cta" href="#studio">Open AI Video Studio ↗</a></div>
+  <div class="dashboard-stats">
+    <article class="dashboard-stat"><span>TOTAL JOBS</span><strong id="dashTotal">0</strong><small>Saved in this browser</small></article>
+    <article class="dashboard-stat"><span>COMPLETED</span><strong id="dashCompleted">0</strong><small>Demo simulations</small></article>
+    <article class="dashboard-stat"><span>PROCESSING</span><strong id="dashProcessing">0</strong><small>Current saved jobs</small></article>
+    <article class="dashboard-stat dashboard-credit"><span>AI CREDITS</span><strong>Not active</strong><small>Real AI rendering is not connected</small></article>
+  </div>
+  <div class="dashboard-recent"><div class="dashboard-recent-heading"><h3>Recent activity</h3><a href="#studio">View job history ↓</a></div><div id="dashboardRecent" class="dashboard-recent-list"><p class="dashboard-empty">No demo activity yet. Complete a simulation to see it here.</p></div></div>
+  <p class="dashboard-disclaimer">Dashboard data is stored locally on this device. Demo simulations do not use or consume real AI credits.</p>
+</section>
+
+<section class="studio-section section-wrap" id="studio">
       <div class="studio-copy"><div class="section-kicker">03 / MOTOVIA STUDIO</div><h2>Your next scene<br><span>starts here.</span></h2><p>Try the interactive front-end preview. Select a vehicle image or video, choose a scene, and prepare your creative concept.</p><div class="prototype-note"><span>i</span><p><strong>Prototype preview</strong><br>Media stays in your browser. AI rendering, accounts, and payments are not connected yet.</p></div></div>
       <div class="studio-panel">
         <div class="panel-heading"><div><span>CREATIVE WORKSPACE</span><h3>Build your scene</h3></div><span class="demo-pill">DEMO MODE</span></div>
@@ -118,6 +131,6 @@
   </main>
 
   <footer class="site-footer"><a class="brand" href="#home"><span class="brand-symbol">M</span><span class="brand-name">MOTOVIA<span>AI</span></span></a><p>© 2026 MOTOVIA AI. An independent product in development.</p><a href="#home">BACK TO TOP ↑</a></footer>
-  <script defer src="app.js?v=8"></script>
+  <script defer src="app.js?v=9"></script>
 </body>
 </html>
