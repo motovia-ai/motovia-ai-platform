@@ -59,3 +59,21 @@
 .history-detail strong{color:#8fa7ba;font-weight:500}
 .history-detail span{color:#e0edf5;overflow-wrap:anywhere}
 @media(max-width:390px){.history-item{align-items:flex-start}.history-actions{gap:6px}.history-view{padding:7px 6px;font-size:8px}}
+
+
+/* Job detail dashboard: mobile layout and cache-safe visual refinement */
+.history-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px}
+.history-actions{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-start;gap:8px;min-width:94px}
+.history-state{display:inline-block}
+.history-view{display:inline-flex;align-items:center;justify-content:center;min-height:34px;max-width:100%;padding:8px 10px;border:1px solid #31566c;background:#0b1b29;color:#65d6e9;font:600 10px/1.2 var(--font);border-radius:3px;white-space:normal;text-align:center;cursor:pointer}
+.history-detail{width:100%;min-width:0;padding:14px;background:#07111d;border:1px solid #284357;border-top:0;display:grid;gap:0}
+.history-detail[hidden]{display:none}
+.history-detail p{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0;padding:10px 0;border-bottom:1px solid #1c3041;font-size:11px;line-height:1.5;min-width:0}
+.history-detail p strong{display:block;color:#8fa7ba;font-size:10px;font-weight:600;letter-spacing:.4px}
+.history-detail p span{display:block;width:100%;color:#e0edf5;overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:420px){
+ .history-item{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px}
+ .history-actions{min-width:84px;gap:7px}
+ .history-view{font-size:9px;padding:7px 8px}
+ .history-detail{padding:11px}
+}
