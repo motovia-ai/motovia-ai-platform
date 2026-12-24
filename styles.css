@@ -21,7 +21,11 @@
 .media-actions{display:flex;gap:7px;flex-shrink:0}
 .media-actions button{border:1px solid #40566d;background:transparent;color:var(--cyan);padding:8px 10px;font-size:10px;cursor:pointer;border-radius:2px}
 .media-actions button:hover{border-color:var(--cyan);background:#153047}
-.upload-area input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}\n.browse-button{border:1px solid var(--cyan);background:linear-gradient(105deg,#2878ff,#4bd7e9);color:#04111b;padding:11px 18px;border-radius:3px;font-size:11px;font-weight:700;cursor:pointer;position:relative;z-index:2}\n.browse-button:active{transform:scale(.98)}
+.upload-area input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.browse-button{border:1px solid var(--cyan);background:linear-gradient(105deg,#2878ff,#4bd7e9);color:#04111b;padding:11px 18px;border-radius:3px;font-size:11px;font-weight:700;cursor:pointer;position:relative;z-index:2}.browse-button:active{transform:scale(.98)}
 .upload-area:focus-within{outline:2px solid var(--cyan);outline-offset:3px}
 .studio-submit:disabled{opacity:.55;cursor:wait;transform:none}
 @media(max-width:390px){.media-details{align-items:flex-start;flex-direction:column}.media-actions{width:100%}.media-actions button{flex:1}}
+
+.media-file-label{border:1px solid #40566d;background:transparent;color:var(--cyan);padding:8px 10px;font-size:10px;cursor:pointer;border-radius:2px;display:inline-block}
+.media-file-label:hover{border-color:var(--cyan);background:#153047}
+.browse-button{display:inline-block}
