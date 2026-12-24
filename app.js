@@ -65,6 +65,13 @@
     "Vehicle media":"Media kendaraan","Scene not set":"Adegan belum dipilih","Not specified":"Tidak ditentukan",
     "No AI video generated — demo simulation only":"Tidak ada video AI yang dibuat — hanya simulasi demo",
     "Run demo again":"Jalankan demo lagi","Preparing demo…":"Menyiapkan demo…",
+    "Enter a display name":"Masukkan nama tampilan",
+    "Showing ":"Menampilkan "," of ":" dari "," saved jobs.":" job tersimpan.",
+    "Could not update browser job history.":"Riwayat job di browser tidak dapat diperbarui.",
+    "Could not clear browser history storage.":"Penyimpanan riwayat di browser tidak dapat dibersihkan.",
+    "Demo completed, but browser storage is unavailable. Job history was not saved.":"Demo selesai, tetapi penyimpanan browser tidak tersedia. Riwayat job tidak disimpan.",
+    "Demo could not be completed. Please try again. No media was uploaded.":"Demo tidak dapat diselesaikan. Silakan coba lagi. Tidak ada media yang diunggah.",
+    "unknown":"tidak diketahui",
     "Scene selected: ":"Adegan dipilih: ",". Add your media to run the demo simulation.":". Tambahkan media untuk menjalankan simulasi demo."
   };
   const originalText = new WeakMap();
@@ -192,7 +199,7 @@
     });
     jobs.sort((a, b) => historySort.value === "oldest" ? new Date(a.createdAt) - new Date(b.createdAt) : new Date(b.createdAt) - new Date(a.createdAt));
     historyList.replaceChildren();
-    historyResults.textContent = "Showing " + jobs.length + " of " + allJobs.length + " saved jobs.";
+    historyResults.textContent = readDemoProfile().language === "id" ? "Menampilkan " + jobs.length + " dari " + allJobs.length + " job tersimpan." : "Showing " + jobs.length + " of " + allJobs.length + " saved jobs.";
     if (!jobs.length) {
       const empty = document.createElement("p");
       empty.className = "history-empty";
