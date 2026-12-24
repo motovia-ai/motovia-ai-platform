@@ -3,6 +3,7 @@
   const input = document.getElementById("mediaInput");
   const preview = document.getElementById("preview");
   const status = document.getElementById("status");
+  const jobInfo = document.getElementById("jobInfo");
   const styleSelect = document.getElementById("styleSelect");
   const prepareBtn = document.getElementById("prepareBtn");
   const mediaDetails = document.getElementById("mediaDetails");
@@ -28,6 +29,8 @@
     resetPrepareLabel();
     preview.innerHTML = '<div class="preview-placeholder"><span>✧</span><p>Your selected media will appear here</p></div>';
     setStatus(message);
+    jobInfo.textContent = "";
+    jobInfo.hidden = true;
   }
   function showMedia(file) {
     if (currentUrl) URL.revokeObjectURL(currentUrl);
@@ -45,6 +48,8 @@
     fileMeta.textContent = (isVideo ? "Video" : "Image") + " · " + formatBytes(file.size) + " · Stored only on this device";
     mediaDetails.hidden = false;
     setStatus("Media ready. Choose a scene and prepare the demo concept.");
+    jobInfo.textContent = "";
+    jobInfo.hidden = true;
   }
 
   // File selection is activated by native label-for association for Android compatibility.
@@ -87,7 +92,9 @@
     for (const stage of stages) {
       await new Promise(resolve => window.setTimeout(resolve, stage.delay));
       job.state = stage.state;
-      setStatus(stage.message + " Job ID: " + job.id);
+      setStatus(stage.message);
+      jobInfo.textContent = "DEMO JOB ID  ·  " + job.id + "  ·  " + job.state.toUpperCase();
+      jobInfo.hidden = false;
     }
     return job;
   }
