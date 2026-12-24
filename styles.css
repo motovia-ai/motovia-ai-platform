@@ -31,3 +31,20 @@
 .browse-button{display:inline-block}
 
 .job-info{margin:10px 0 0;padding:11px 12px;border:1px solid #24566a;background:#081a27;color:#69d9ee;font:600 10px/1.5 monospace;overflow-wrap:anywhere;text-align:center;letter-spacing:.3px}.job-info[hidden]{display:none}
+
+.job-history{margin-top:22px;padding-top:18px;border-top:1px solid #26384b}
+.history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.history-heading>div>span{font-size:8px;letter-spacing:1.8px;color:var(--cyan)}
+.history-heading h4{font:600 16px var(--display);margin:5px 0 0;color:#edf7fc}
+.history-heading h4 small{display:inline-grid;place-items:center;min-width:19px;height:19px;margin-left:5px;padding:0 5px;border:1px solid #3b6175;border-radius:20px;color:var(--cyan);font:600 9px var(--font)}
+.history-heading button{border:1px solid #40566d;background:transparent;color:#9bb0c2;padding:8px 10px;font-size:9px;cursor:pointer}
+.history-heading button:hover{border-color:var(--cyan);color:var(--cyan)}
+.history-list{display:grid;gap:8px}
+.history-empty{padding:15px;border:1px dashed #344a60;color:#879caf;text-align:center;font-size:10px;line-height:1.6;margin:0}
+.history-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:#091421;border:1px solid #26384b}
+.history-main{min-width:0;display:grid;gap:5px}
+.history-main strong{font-size:11px;overflow-wrap:anywhere;color:#e8f3fa}
+.history-main code{font-size:9px;color:#64d8ec;overflow-wrap:anywhere}
+.history-main small{font-size:9px;line-height:1.5;color:#8fa2b5}
+.history-state{flex-shrink:0;padding:5px 7px;border:1px solid #2e776d;color:#7ce0c2;font-size:8px;letter-spacing:.8px}
+.history-note{font-size:9px;line-height:1.6;color:#73879b;margin:10px 0 0}
