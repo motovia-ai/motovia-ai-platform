@@ -12,6 +12,15 @@
   const historySort = document.getElementById("historySort");
   const historyResults = document.getElementById("historyResults");
   const HISTORY_KEY = "motovia_demo_job_history_v1";
+  const PROFILE_KEY = "motovia_demo_profile_v1";
+  const settingsForm = document.getElementById("settingsForm");
+  const displayNameInput = document.getElementById("displayName");
+  const preferredLanguage = document.getElementById("preferredLanguage");
+  const appearanceSelect = document.getElementById("appearance");
+  const settingsStatus = document.getElementById("settingsStatus");
+  const accountGreeting = document.getElementById("accountGreeting");
+  const accountAvatar = document.getElementById("accountAvatar");
+  const signOutDemo = document.getElementById("signOutDemo");
   const styleSelect = document.getElementById("styleSelect");
   const prepareBtn = document.getElementById("prepareBtn");
   const mediaDetails = document.getElementById("mediaDetails");
@@ -29,6 +38,50 @@
       return Array.isArray(saved) ? saved : [];
     } catch (error) { return []; }
   }
+
+  function readDemoProfile() {
+    try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}") || {}; }
+    catch (error) { return {}; }
+  }
+  function applyAppearance(mode) {
+    document.body.classList.toggle("light-theme", mode === "light");
+  }
+  function renderDemoProfile() {
+    const profile = readDemoProfile();
+    const name = profile.displayName || "MOTOVIA Creator";
+    displayNameInput.value = profile.displayName || "";
+    preferredLanguage.value = profile.language || "en";
+    appearanceSelect.value = profile.appearance || "dark";
+    accountGreeting.textContent = name;
+    accountAvatar.textContent = (name.trim().charAt(0) || "M").toUpperCase();
+    applyAppearance(profile.appearance || "dark");
+  }
+  settingsForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const profile = {
+      displayName: displayNameInput.value.trim().slice(0,32),
+      language: preferredLanguage.value,
+      appearance: appearanceSelect.value
+    };
+    try {
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+      renderDemoProfile();
+      settingsStatus.textContent = "Preferences saved on this device.";
+    } catch (error) {
+      settingsStatus.textContent = "Could not save preferences in this browser.";
+    }
+  });
+  signOutDemo.addEventListener("click", () => {
+    try {
+      localStorage.removeItem(PROFILE_KEY);
+      renderDemoProfile();
+      settingsStatus.textContent = "Signed out of the local demo profile. Job history was kept.";
+    } catch (error) {
+      settingsStatus.textContent = "Could not clear the local demo profile.";
+    }
+  });
+  renderDemoProfile();
+
   function renderDashboard() {
     const jobs = readJobHistory().slice().sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
     document.getElementById("dashTotal").textContent = String(jobs.length);
