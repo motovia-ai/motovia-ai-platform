@@ -51,8 +51,43 @@
       const badge = document.createElement("span");
       badge.className = "history-state";
       badge.textContent = job.state.toUpperCase();
-      row.append(details, badge);
-      historyList.appendChild(row);
+      const viewButton = document.createElement("button");
+      viewButton.type = "button";
+      viewButton.className = "history-view";
+      viewButton.textContent = "View details";
+      viewButton.setAttribute("aria-expanded", "false");
+      const detailPanel = document.createElement("div");
+      detailPanel.className = "history-detail";
+      detailPanel.hidden = true;
+      const detailRows = [
+        ["Job ID", job.id],
+        ["Source file", job.fileName || "Vehicle media"],
+        ["Scene", job.scene || "Not specified"],
+        ["Aspect ratio", job.format || "Not specified"],
+        ["Created", new Date(job.createdAt).toLocaleString()],
+        ["Status", (job.state || "unknown").toUpperCase()],
+        ["Output", "No AI video generated — demo simulation only"]
+      ];
+      detailRows.forEach(([label, value]) => {
+        const line = document.createElement("p");
+        const key = document.createElement("strong");
+        key.textContent = label;
+        const val = document.createElement("span");
+        val.textContent = value;
+        line.append(key, val);
+        detailPanel.appendChild(line);
+      });
+      viewButton.addEventListener("click", () => {
+        const opening = detailPanel.hidden;
+        detailPanel.hidden = !opening;
+        viewButton.textContent = opening ? "Hide details" : "View details";
+        viewButton.setAttribute("aria-expanded", String(opening));
+      });
+      const actions = document.createElement("div");
+      actions.className = "history-actions";
+      actions.append(badge, viewButton);
+      row.append(details, actions);
+      historyList.append(row, detailPanel);
     });
   }
   function saveCompletedJob(job) {
