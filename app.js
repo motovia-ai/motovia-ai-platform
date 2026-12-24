@@ -14,6 +14,7 @@
   let isRunning = false;
 
   function setStatus(message) { status.textContent = message; }
+  function resetPrepareLabel() { prepareBtn.firstChild.nodeValue = "Prepare my concept "; }
   function formatBytes(bytes) {
     if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + " KB";
     return (bytes / (1024 * 1024)).toFixed(1) + " MB";
@@ -24,6 +25,7 @@
     selectedFile = null;
     input.value = "";
     mediaDetails.hidden = true;
+    resetPrepareLabel();
     preview.innerHTML = '<div class="preview-placeholder"><span>✧</span><p>Your selected media will appear here</p></div>';
     setStatus(message);
   }
@@ -31,6 +33,7 @@
     if (currentUrl) URL.revokeObjectURL(currentUrl);
     currentUrl = URL.createObjectURL(file);
     selectedFile = file;
+    resetPrepareLabel();
     preview.replaceChildren();
     const isVideo = file.type.startsWith("video/");
     const media = document.createElement(isVideo ? "video" : "img");
@@ -79,6 +82,7 @@
         setStatus(message);
         await new Promise(resolve => setTimeout(resolve, 850));
       }
+      prepareBtn.firstChild.nodeValue = "Run demo again ";
     } finally {
       isRunning = false;
       prepareBtn.disabled = false;
@@ -89,6 +93,7 @@
   document.querySelectorAll(".scene-card").forEach(card => {
     card.addEventListener("click", () => {
       styleSelect.value = card.dataset.style;
+      resetPrepareLabel();
       document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
       setStatus("Scene selected: " + styleSelect.value + ". Add your media to run the demo simulation.");
     });
