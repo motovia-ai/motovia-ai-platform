@@ -14,7 +14,7 @@
   let isRunning = false;
 
   function setStatus(message) { status.textContent = message; }
-  function resetPrepareLabel() { prepareBtn.firstChild.nodeValue = "Prepare my concept "; }
+  function resetPrepareLabel() { prepareBtn.innerHTML = 'Prepare my concept <span>→</span>'; }
   function formatBytes(bytes) {
     if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + " KB";
     return (bytes / (1024 * 1024)).toFixed(1) + " MB";
@@ -82,7 +82,7 @@
         setStatus(message);
         await new Promise(resolve => setTimeout(resolve, 850));
       }
-      prepareBtn.firstChild.nodeValue = "Run demo again ";
+      prepareBtn.innerHTML = 'Run demo again <span>↻</span>';
     } finally {
       isRunning = false;
       prepareBtn.disabled = false;
