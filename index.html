@@ -76,6 +76,14 @@
         <button class="button button-primary studio-submit" id="prepareBtn">Prepare my concept <span>→</span></button>
         <p class="status" id="status" role="status" aria-live="polite">Ready when you are · Demo mode</p>
         <p class="job-info" id="jobInfo" hidden></p>
+        <section class="job-history" aria-labelledby="jobHistoryTitle">
+          <div class="history-heading">
+            <div><span>LOCAL ACTIVITY</span><h4 id="jobHistoryTitle">Render Job History <small id="historyCount">0</small></h4></div>
+            <button type="button" id="clearJobHistory">Clear history</button>
+          </div>
+          <div id="jobHistoryList" class="history-list" aria-live="polite"></div>
+          <p class="history-note">Saved only in this browser. This list contains demo metadata, not uploaded media or generated videos.</p>
+        </section>
       </div>
     </section>
 
@@ -103,6 +111,6 @@
   </main>
 
   <footer class="site-footer"><a class="brand" href="#home"><span class="brand-symbol">M</span><span class="brand-name">MOTOVIA<span>AI</span></span></a><p>© 2026 MOTOVIA AI. An independent product in development.</p><a href="#home">BACK TO TOP ↑</a></footer>
-  <script defer src="app.js?v=5"></script>
+  <script defer src="app.js?v=6"></script>
 </body>
 </html>
