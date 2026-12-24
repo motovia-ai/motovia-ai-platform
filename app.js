@@ -66,23 +66,46 @@
   });
   removeBtn.addEventListener("click", () => clearMedia());
 
+  // Local-only mock job lifecycle. No network request, upload, or AI provider call.
+  function createDemoJob() {
+    return {
+      id: "demo-" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 8)),
+      state: "queued",
+      scene: styleSelect.value,
+      format: document.getElementById("formatSelect").value,
+      createdAt: new Date().toISOString(),
+      output: null
+    };
+  }
+
+  async function runDemoJob(job) {
+    const stages = [
+      { state: "queued", message: "Demo job queued…", delay: 650 },
+      { state: "processing", message: "Simulating the creative workflow…", delay: 1200 },
+      { state: "complete", message: "Demo simulation complete. No AI video was generated.", delay: 850 }
+    ];
+    for (const stage of stages) {
+      await new Promise(resolve => window.setTimeout(resolve, stage.delay));
+      job.state = stage.state;
+      setStatus(stage.message + " Job ID: " + job.id);
+    }
+    return job;
+  }
+
   prepareBtn.addEventListener("click", async () => {
     if (!selectedFile) { setStatus("Please choose a vehicle photo or video first."); return; }
     if (isRunning) return;
     isRunning = true;
     prepareBtn.disabled = true;
     prepareBtn.setAttribute("aria-busy", "true");
-    const stages = [
-      "Preparing your selected media…",
-      "Applying the " + styleSelect.value + " concept…",
-      "Demo simulation complete. No AI video was generated."
-    ];
+    prepareBtn.innerHTML = 'Preparing demo… <span>⟳</span>';
     try {
-      for (const message of stages) {
-        setStatus(message);
-        await new Promise(resolve => setTimeout(resolve, 850));
-      }
+      const job = createDemoJob();
+      await runDemoJob(job);
       prepareBtn.innerHTML = 'Run demo again <span>↻</span>';
+    } catch (error) {
+      setStatus("Demo could not be completed. Please try again. No media was uploaded.");
+      resetPrepareLabel();
     } finally {
       isRunning = false;
       prepareBtn.disabled = false;
