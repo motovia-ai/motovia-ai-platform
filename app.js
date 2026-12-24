@@ -29,9 +29,40 @@
       return Array.isArray(saved) ? saved : [];
     } catch (error) { return []; }
   }
+  function renderDashboard() {
+    const jobs = readJobHistory().slice().sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+    document.getElementById("dashTotal").textContent = String(jobs.length);
+    document.getElementById("dashCompleted").textContent = String(jobs.filter(job => job.state === "complete").length);
+    document.getElementById("dashProcessing").textContent = String(jobs.filter(job => job.state === "processing" || job.state === "queued").length);
+    const recent = document.getElementById("dashboardRecent");
+    recent.replaceChildren();
+    if (!jobs.length) {
+      const empty = document.createElement("p");
+      empty.className = "dashboard-empty";
+      empty.textContent = "No demo activity yet. Complete a simulation to see it here.";
+      recent.appendChild(empty);
+      return;
+    }
+    jobs.slice(0,3).forEach(job => {
+      const item = document.createElement("article");
+      item.className = "dashboard-recent-item";
+      const info = document.createElement("div");
+      const name = document.createElement("strong");
+      name.textContent = job.fileName || "Vehicle media";
+      const meta = document.createElement("small");
+      meta.textContent = (job.scene || "Scene not set") + " · " + new Date(job.createdAt).toLocaleString();
+      info.append(name,meta);
+      const state = document.createElement("span");
+      state.className = "history-state";
+      state.textContent = String(job.state || "unknown").toUpperCase();
+      item.append(info,state);
+      recent.appendChild(item);
+    });
+  }
   function renderJobHistory() {
     const allJobs = readJobHistory();
     historyCount.textContent = String(allJobs.length);
+    renderDashboard();
     const query = historySearch.value.trim().toLowerCase();
     const wantedStatus = historyStatus.value;
     let jobs = allJobs.filter(job => {
