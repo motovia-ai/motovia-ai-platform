@@ -1,7 +1,6 @@
 // MOTOVIA AI demo frontend — classic script for broader Android browser compatibility.
 (() => {
   const input = document.getElementById("mediaInput");
-  const chooseMediaBtn = document.getElementById("chooseMedia");
   const preview = document.getElementById("preview");
   const status = document.getElementById("status");
   const styleSelect = document.getElementById("styleSelect");
@@ -9,7 +8,6 @@
   const mediaDetails = document.getElementById("mediaDetails");
   const fileName = document.getElementById("fileName");
   const fileMeta = document.getElementById("fileMeta");
-  const replaceBtn = document.getElementById("replaceMedia");
   const removeBtn = document.getElementById("removeMedia");
   let currentUrl = null;
   let selectedFile = null;
@@ -46,9 +44,7 @@
     setStatus("Media ready. Choose a scene and prepare the demo concept.");
   }
 
-  // Use a normal, user-initiated click handler; no module imports are required.
-  chooseMediaBtn.addEventListener("click", () => input.click());
-  replaceBtn.addEventListener("click", () => input.click());
+  // File selection is activated by native label-for association for Android compatibility.
   input.addEventListener("change", () => {
     const file = input.files && input.files[0];
     if (!file) return;
