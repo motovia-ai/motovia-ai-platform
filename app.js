@@ -4,6 +4,10 @@
   const preview = document.getElementById("preview");
   const status = document.getElementById("status");
   const jobInfo = document.getElementById("jobInfo");
+  const historyList = document.getElementById("jobHistoryList");
+  const historyCount = document.getElementById("historyCount");
+  const clearHistoryBtn = document.getElementById("clearJobHistory");
+  const HISTORY_KEY = "motovia_demo_job_history_v1";
   const styleSelect = document.getElementById("styleSelect");
   const prepareBtn = document.getElementById("prepareBtn");
   const mediaDetails = document.getElementById("mediaDetails");
@@ -15,6 +19,55 @@
   let isRunning = false;
 
   function setStatus(message) { status.textContent = message; }
+  function readJobHistory() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch (error) { return []; }
+  }
+  function renderJobHistory() {
+    const jobs = readJobHistory();
+    historyCount.textContent = String(jobs.length);
+    historyList.replaceChildren();
+    if (!jobs.length) {
+      const empty = document.createElement("p");
+      empty.className = "history-empty";
+      empty.textContent = "No demo jobs yet. Completed simulations will appear here.";
+      historyList.appendChild(empty);
+      return;
+    }
+    jobs.forEach(job => {
+      const row = document.createElement("article");
+      row.className = "history-item";
+      const details = document.createElement("div");
+      details.className = "history-main";
+      const name = document.createElement("strong");
+      name.textContent = job.fileName || "Vehicle media";
+      const id = document.createElement("code");
+      id.textContent = job.id;
+      const meta = document.createElement("small");
+      meta.textContent = job.scene + " · " + job.format + " · " + new Date(job.createdAt).toLocaleString();
+      details.append(name, id, meta);
+      const badge = document.createElement("span");
+      badge.className = "history-state";
+      badge.textContent = job.state.toUpperCase();
+      row.append(details, badge);
+      historyList.appendChild(row);
+    });
+  }
+  function saveCompletedJob(job) {
+    const jobs = readJobHistory();
+    jobs.unshift({
+      id: job.id, state: job.state, scene: job.scene, format: job.format,
+      fileName: job.fileName, createdAt: job.createdAt
+    });
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(jobs.slice(0, 10)));
+      renderJobHistory();
+    } catch (error) {
+      setStatus("Demo completed, but browser storage is unavailable. Job history was not saved.");
+    }
+  }
   function resetPrepareLabel() { prepareBtn.innerHTML = 'Prepare my concept <span>→</span>'; }
   function formatBytes(bytes) {
     if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + " KB";
@@ -70,6 +123,14 @@
     showMedia(file);
   });
   removeBtn.addEventListener("click", () => clearMedia());
+  clearHistoryBtn.addEventListener("click", () => {
+    try {
+      localStorage.removeItem(HISTORY_KEY);
+      renderJobHistory();
+      setStatus("Demo job history cleared from this browser.");
+    } catch (error) { setStatus("Could not clear browser history storage."); }
+  });
+  renderJobHistory();
 
   // Local-only mock job lifecycle. No network request, upload, or AI provider call.
   function createDemoJob() {
@@ -79,6 +140,7 @@
       scene: styleSelect.value,
       format: document.getElementById("formatSelect").value,
       createdAt: new Date().toISOString(),
+      fileName: selectedFile ? selectedFile.name : "Vehicle media",
       output: null
     };
   }
@@ -109,6 +171,7 @@
     try {
       const job = createDemoJob();
       await runDemoJob(job);
+      saveCompletedJob(job);
       prepareBtn.innerHTML = 'Run demo again <span>↻</span>';
     } catch (error) {
       setStatus("Demo could not be completed. Please try again. No media was uploaded.");
