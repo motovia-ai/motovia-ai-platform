@@ -14,7 +14,7 @@ A responsive front-end prototype for an AI-powered cinematic vehicle visual crea
 This is **not yet an AI video generation application**. Selected media is previewed locally in the browser and is not uploaded to a server. The demo workflow is simulated; it does not generate or return a video. There is no active AI API, authentication, payment processing, credit ledger, durable job queue, or production storage. Pricing is illustrative and not available for purchase.
 
 ## Backend foundation
-See functions/README.md. A Cloudflare Pages Function scaffold is intentionally disabled. The current preview is GitHub Pages, which does not execute Cloudflare Pages Functions.
+See [functions/README.md](functions/README.md) and [docs/RENDER_ARCHITECTURE.md](docs/RENDER_ARCHITECTURE.md) for the disabled backend scaffold and design-only secure render architecture. The current preview is GitHub Pages, which does not execute Cloudflare Pages Functions.
 
 fal.ai is the intended first provider candidate, but no API calls are made and no API key is stored in this repository. Real generation will require funded provider credits and a secure server-side integration.
 
