@@ -29,3 +29,5 @@
 .media-file-label{border:1px solid #40566d;background:transparent;color:var(--cyan);padding:8px 10px;font-size:10px;cursor:pointer;border-radius:2px;display:inline-block}
 .media-file-label:hover{border-color:var(--cyan);background:#153047}
 .browse-button{display:inline-block}
+
+.job-info{margin:10px 0 0;padding:11px 12px;border:1px solid #24566a;background:#081a27;color:#69d9ee;font:600 10px/1.5 monospace;overflow-wrap:anywhere;text-align:center;letter-spacing:.3px}.job-info[hidden]{display:none}
