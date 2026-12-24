@@ -5,27 +5,33 @@ const preview = document.getElementById("preview");
 const status = document.getElementById("status");
 const styleSelect = document.getElementById("styleSelect");
 const prepareBtn = document.getElementById("prepareBtn");
+const mediaDetails = document.getElementById("mediaDetails");
+const fileName = document.getElementById("fileName");
+const fileMeta = document.getElementById("fileMeta");
+const replaceBtn = document.getElementById("replaceMedia");
+const removeBtn = document.getElementById("removeMedia");
 let currentUrl = null;
+let selectedFile = null;
 let isRunning = false;
 
 function setStatus(message) { status.textContent = message; }
-
-input.addEventListener("change", () => {
-  const file = input.files && input.files[0];
-  if (!file) return;
-  const allowed = ["image/jpeg", "image/png", "image/webp", "video/mp4", "video/quicktime", "video/webm"];
-  if (!allowed.includes(file.type)) {
-    input.value = "";
-    setStatus("Unsupported file type. Please choose JPG, PNG, WEBP, MP4, MOV, or WEBM.");
-    return;
-  }
-  if (file.size > 100 * 1024 * 1024) {
-    input.value = "";
-    setStatus("This demo supports files up to 100 MB. Please choose a smaller file.");
-    return;
-  }
+function formatBytes(bytes) {
+  if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + " KB";
+  return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+}
+function clearMedia(message = "Media removed. Choose another file whenever you're ready.") {
+  if (currentUrl) URL.revokeObjectURL(currentUrl);
+  currentUrl = null;
+  selectedFile = null;
+  input.value = "";
+  mediaDetails.hidden = true;
+  preview.innerHTML = '<div class="preview-placeholder"><span>✧</span><p>Your selected media will appear here</p></div>';
+  setStatus(message);
+}
+function showMedia(file) {
   if (currentUrl) URL.revokeObjectURL(currentUrl);
   currentUrl = URL.createObjectURL(file);
+  selectedFile = file;
   preview.replaceChildren();
   const isVideo = file.type.startsWith("video/");
   const media = document.createElement(isVideo ? "video" : "img");
@@ -33,12 +39,31 @@ input.addEventListener("change", () => {
   media.alt = "Local preview of selected vehicle media";
   if (isVideo) { media.controls = true; media.muted = true; media.playsInline = true; }
   preview.appendChild(media);
-  setStatus("Selected: " + file.name + " · Preview stays on this device.");
-});
-
-prepareBtn.addEventListener("click", async () => {
+  fileName.textContent = file.name;
+  fileMeta.textContent = (isVideo ? "Video" : "Image") + " · " + formatBytes(file.size) + " · Stored only on this device";
+  mediaDetails.hidden = false;
+  setStatus("Media ready. Choose a scene and prepare the demo concept.");
+}
+input.addEventListener("change", () => {
   const file = input.files && input.files[0];
-  if (!file) { setStatus("Please select a vehicle photo or video first."); input.focus(); return; }
+  if (!file) return;
+  const allowed = ["image/jpeg", "image/png", "image/webp", "video/mp4", "video/quicktime", "video/webm"];
+  if (!allowed.includes(file.type)) {
+    input.value = "";
+    setStatus("Unsupported file type. Choose JPG, PNG, WEBP, MP4, MOV, or WEBM.");
+    return;
+  }
+  if (file.size > 100 * 1024 * 1024) {
+    input.value = "";
+    setStatus("File is larger than 100 MB. Choose a smaller file.");
+    return;
+  }
+  showMedia(file);
+});
+replaceBtn.addEventListener("click", () => input.click());
+removeBtn.addEventListener("click", () => clearMedia());
+prepareBtn.addEventListener("click", async () => {
+  if (!selectedFile) { setStatus("Please choose a vehicle photo or video first."); input.focus(); return; }
   if (isRunning) return;
   isRunning = true;
   prepareBtn.disabled = true;
@@ -55,16 +80,13 @@ prepareBtn.addEventListener("click", async () => {
     prepareBtn.removeAttribute("aria-busy");
   }
 });
-
 document.querySelectorAll(".scene-card").forEach((card) => {
   card.addEventListener("click", () => {
-    const selectedStyle = card.dataset.style;
-    styleSelect.value = selectedStyle;
+    styleSelect.value = card.dataset.style;
     document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
-    setStatus("Scene selected: " + selectedStyle + ". Add your media to run the demo simulation.");
+    setStatus("Scene selected: " + styleSelect.value + ". Add your media to run the demo simulation.");
   });
 });
-
 const menuToggle = document.getElementById("menuToggle");
 const nav = document.getElementById("nav");
 menuToggle.addEventListener("click", () => {
