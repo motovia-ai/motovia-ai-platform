@@ -209,3 +209,56 @@ body.light-theme .faq-list details p{
   color:#c4d1df !important;
   opacity:1 !important;
 }
+
+
+/* Light-theme text stability V3: remove visual overlays behind key copy. */
+body.light-theme .intro,
+body.light-theme .studio-section,
+body.light-theme .closing-cta{
+  background-color:#081321 !important;
+  background-image:none !important;
+}
+body.light-theme .eyebrow,
+body.light-theme .section-kicker,
+body.light-theme .intro h2,
+body.light-theme .closing-cta h2,
+body.light-theme .closing-cta>p,
+body.light-theme .studio-copy h2,
+body.light-theme .studio-copy>p,
+body.light-theme .intro-grid>p{
+  opacity:1 !important;
+  filter:none !important;
+  mix-blend-mode:normal !important;
+  text-shadow:none !important;
+  animation:none !important;
+  transition:none !important;
+}
+body.light-theme .eyebrow,
+body.light-theme .section-kicker{
+  color:#55dff4 !important;
+  -webkit-text-fill-color:#55dff4 !important;
+}
+body.light-theme .intro h2,
+body.light-theme .closing-cta h2,
+body.light-theme .studio-copy h2{
+  color:#f4f7fb !important;
+  -webkit-text-fill-color:#f4f7fb !important;
+}
+body.light-theme .intro h2 span,
+body.light-theme .closing-cta h2 span,
+body.light-theme .studio-copy h2 span{
+  color:#55dff4 !important;
+  -webkit-text-fill-color:#55dff4 !important;
+}
+body.light-theme .intro-grid>p,
+body.light-theme .studio-copy>p,
+body.light-theme .closing-cta>p{
+  color:#c4d1df !important;
+  -webkit-text-fill-color:#c4d1df !important;
+}
+body.light-theme .closing-cta .button,
+body.light-theme .studio-copy .button{
+  opacity:1 !important;
+  filter:none !important;
+  text-shadow:none !important;
+}
