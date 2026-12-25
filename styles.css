@@ -350,3 +350,51 @@ body.light-theme .site-footer .brand .brand-name > span{
   mix-blend-mode:normal !important;
   text-shadow:0 0 1px #55dff4 !important;
 }
+
+
+/* Contrast repair V6: explicitly restore readable text on the dark header, pricing cards and FAQ rows. */
+body.light-theme .site-header .brand-name,
+body.light-theme .site-header .brand-name > span{
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  filter:none !important;
+  mix-blend-mode:normal !important;
+  text-shadow:none !important;
+  animation:none !important;
+  transition:none !important;
+}
+body.light-theme .site-header .brand-name > span{
+  color:#55dff4 !important;
+  -webkit-text-fill-color:#55dff4 !important;
+}
+body.light-theme .pricing-section .price-card h3,
+body.light-theme .pricing-section .price-card .price,
+body.light-theme .pricing-section .price-card .price span{
+  color:#f4f7fb !important;
+  -webkit-text-fill-color:#f4f7fb !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  filter:none !important;
+  mix-blend-mode:normal !important;
+  text-shadow:none !important;
+  animation:none !important;
+  transition:none !important;
+}
+body.light-theme .faq-section .faq-list summary,
+body.light-theme .faq-section .faq-list summary *{
+  color:#f4f7fb !important;
+  -webkit-text-fill-color:#f4f7fb !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  filter:none !important;
+  mix-blend-mode:normal !important;
+  text-shadow:none !important;
+  animation:none !important;
+  transition:none !important;
+}
+body.light-theme .faq-section .faq-list summary span{
+  color:#55dff4 !important;
+  -webkit-text-fill-color:#55dff4 !important;
+}
