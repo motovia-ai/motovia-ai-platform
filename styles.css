@@ -173,3 +173,39 @@ body.light-theme .account-profile small,body.light-theme .settings-hint,body.lig
   opacity:1;
   color:var(--text);
 }
+
+
+/* Light-theme contrast fix for sections that intentionally retain dark cinematic backgrounds. */
+body.light-theme .hero h1,
+body.light-theme .intro h2,
+body.light-theme .section-heading h2,
+body.light-theme .studio-copy h2,
+body.light-theme .faq-layout h2,
+body.light-theme .closing-cta h2,
+body.light-theme .step-card h3{
+  color:#f4f7fb !important;
+  opacity:1 !important;
+  filter:none !important;
+  mix-blend-mode:normal !important;
+  -webkit-text-fill-color:#f4f7fb !important;
+  animation:none !important;
+  transition:none !important;
+}
+body.light-theme .hero h1 span,
+body.light-theme .intro h2 span,
+body.light-theme .section-heading h2 span,
+body.light-theme .studio-copy h2 span,
+body.light-theme .faq-layout h2 span,
+body.light-theme .closing-cta h2 span{
+  color:#55dff4 !important;
+  -webkit-text-fill-color:#55dff4 !important;
+  opacity:1 !important;
+}
+body.light-theme .hero-lead,
+body.light-theme .intro-grid>p,
+body.light-theme .section-heading>p,
+body.light-theme .studio-copy>p,
+body.light-theme .faq-list details p{
+  color:#c4d1df !important;
+  opacity:1 !important;
+}
