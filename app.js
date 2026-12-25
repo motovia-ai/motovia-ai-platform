@@ -107,8 +107,18 @@
   function setStatus(message) { status.textContent = (readDemoProfile().language === "id" ? (translations[message] || message) : message); }
   const VALID_JOB_STATES = new Set(["queued", "processing", "complete", "failed"]);
   const VALID_FORMATS = new Set(["Vertical 9:16", "Landscape 16:9", "Square 1:1"]);
+  const VALID_LANGUAGES = new Set(["en", "id"]);
+  const VALID_APPEARANCES = new Set(["dark", "light"]);
   function safeText(value, maxLength, fallback = "") {
     return typeof value === "string" ? value.trim().slice(0, maxLength) : fallback;
+  }
+  function normalizeDemoProfile(value) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+    return {
+      displayName: safeText(value.displayName, 32),
+      language: VALID_LANGUAGES.has(value.language) ? value.language : "en",
+      appearance: VALID_APPEARANCES.has(value.appearance) ? value.appearance : "dark"
+    };
   }
   function isValidJob(value) {
     if (!value || typeof value !== "object" || Array.isArray(value)) return false;
@@ -132,11 +142,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
       if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
-      return {
-        displayName: safeText(saved.displayName, 32),
-        language: saved.language === "id" ? "id" : "en",
-        appearance: saved.appearance === "light" ? "light" : "dark"
-      };
+      return normalizeDemoProfile(saved);
     } catch (error) { return {}; }
   }
   function applyAppearance(mode) {
@@ -155,11 +161,11 @@
   }
   settingsForm.addEventListener("submit", event => {
     event.preventDefault();
-    const profile = {
-      displayName: displayNameInput.value.trim().slice(0,32),
+    const profile = normalizeDemoProfile({
+      displayName: displayNameInput.value,
       language: preferredLanguage.value,
       appearance: appearanceSelect.value
-    };
+    });
     try {
       localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
       renderDemoProfile();
