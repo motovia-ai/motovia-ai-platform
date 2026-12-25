@@ -9,9 +9,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
+  <script>
+    // Apply the saved appearance before page content is painted to prevent a theme flash.
+    (function () {
+      try {
+        var profile = JSON.parse(localStorage.getItem("motovia_demo_profile_v1") || "{}");
+        if (profile && profile.appearance === "light") document.body.classList.add("light-theme");
+      } catch (error) { /* Keep the default dark theme when local storage is unavailable. */ }
+    })();
+  </script>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="MOTOVIA AI home">
       <span class="brand-symbol">M</span><span class="brand-name">MOTOVIA<span>AI</span></span>
