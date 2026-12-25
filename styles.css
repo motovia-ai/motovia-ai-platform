@@ -398,3 +398,37 @@ body.light-theme .faq-section .faq-list summary span{
   color:#55dff4 !important;
   -webkit-text-fill-color:#55dff4 !important;
 }
+
+
+/* V7: high-specificity light-mode contrast for pricing values and FAQ questions. */
+html body.light-theme main section#pricing.pricing-section .pricing-grid article.price-card,
+html body.light-theme main section#pricing.pricing-section .pricing-grid article.price-card h3,
+html body.light-theme main section#pricing.pricing-section .pricing-grid article.price-card p.price,
+html body.light-theme main section#pricing.pricing-section .pricing-grid article.price-card p.price span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  text-shadow: 0 0 1px rgba(255,255,255,.25) !important;
+  animation: none !important;
+  transition: none !important;
+}
+html body.light-theme main section#faq.faq-section .faq-layout .faq-list details > summary,
+html body.light-theme main section#faq.faq-section .faq-layout .faq-list details > summary:not(:hover),
+html body.light-theme main section#faq.faq-section .faq-layout .faq-list details > summary span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  text-shadow: 0 0 1px rgba(255,255,255,.25) !important;
+  animation: none !important;
+  transition: none !important;
+}
+html body.light-theme main section#faq.faq-section .faq-layout .faq-list details > summary span {
+  color: #55dff4 !important;
+  -webkit-text-fill-color: #55dff4 !important;
+}
