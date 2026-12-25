@@ -166,3 +166,10 @@ body.light-theme .account-profile small,body.light-theme .settings-hint,body.lig
 @media(max-width:760px){.hero-visual{height:clamp(290px,72vw,430px);box-shadow:0 18px 55px #006bba1c}.hero-visual::before{animation-duration:12s}.scene-card{min-height:205px}}
 @media(max-width:420px){.hero-visual{height:290px}.hero-visual .visual-label{left:14px;right:14px;font-size:8px}.hero-visual .visual-tag{right:14px;font-size:9px}.scene-card b{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.hero-visual::before,.hero-visual .moon-glow,.hero-visual .light-trail{animation:none!important}.scene-card,.button{transition:none!important}html{scroll-behavior:auto}}
+
+
+/* Typography contrast guard: primary headings remain fully opaque in both themes. */
+.hero h1,.intro h2,.section-heading h2,.step-card h3,.studio-copy h2,.dashboard-heading h2,.account-heading h2,.faq-layout h2,.closing-cta h2{
+  opacity:1;
+  color:var(--text);
+}
