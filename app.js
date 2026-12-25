@@ -105,16 +105,39 @@
   languageObserver.observe(document.body, { childList: true, subtree: true });
 
   function setStatus(message) { status.textContent = (readDemoProfile().language === "id" ? (translations[message] || message) : message); }
+  const VALID_JOB_STATES = new Set(["queued", "processing", "complete", "failed"]);
+  const VALID_FORMATS = new Set(["Vertical 9:16", "Landscape 16:9", "Square 1:1"]);
+  function safeText(value, maxLength, fallback = "") {
+    return typeof value === "string" ? value.trim().slice(0, maxLength) : fallback;
+  }
+  function isValidJob(value) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+    if (typeof value.id !== "string" || !/^demo-[a-z0-9-]{6,100}$/i.test(value.id)) return false;
+    if (!VALID_JOB_STATES.has(value.state)) return false;
+    if (typeof value.createdAt !== "string" || !Number.isFinite(Date.parse(value.createdAt))) return false;
+    if (typeof value.scene !== "string" || !value.scene.trim() || value.scene.length > 80) return false;
+    if (!VALID_FORMATS.has(value.format)) return false;
+    if (typeof value.fileName !== "string" || !value.fileName.trim() || value.fileName.length > 255) return false;
+    return true;
+  }
   function readJobHistory() {
     try {
       const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-      return Array.isArray(saved) ? saved : [];
+      if (!Array.isArray(saved)) return [];
+      return saved.filter(isValidJob).slice(0, 10);
     } catch (error) { return []; }
   }
 
   function readDemoProfile() {
-    try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}") || {}; }
-    catch (error) { return {}; }
+    try {
+      const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+      if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
+      return {
+        displayName: safeText(saved.displayName, 32),
+        language: saved.language === "id" ? "id" : "en",
+        appearance: saved.appearance === "light" ? "light" : "dark"
+      };
+    } catch (error) { return {}; }
   }
   function applyAppearance(mode) {
     document.body.classList.toggle("light-theme", mode === "light");
@@ -272,11 +295,16 @@
     });
   }
   function saveCompletedJob(job) {
-    const jobs = readJobHistory();
-    jobs.unshift({
+    const record = {
       id: job.id, state: job.state, scene: job.scene, format: job.format,
       fileName: job.fileName, createdAt: job.createdAt
-    });
+    };
+    if (!isValidJob(record)) {
+      setStatus("Could not update browser job history.");
+      return;
+    }
+    const jobs = readJobHistory();
+    jobs.unshift(record);
     try {
       localStorage.setItem(HISTORY_KEY, JSON.stringify(jobs.slice(0, 10)));
       renderJobHistory();
