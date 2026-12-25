@@ -340,11 +340,22 @@
   });
   removeBtn.addEventListener("click", () => clearMedia());
   clearHistoryBtn.addEventListener("click", () => {
+    const isIndonesian = preferredLanguage && preferredLanguage.value === "id";
+    const message = isIndonesian
+      ? "Hapus seluruh riwayat job demo dari perangkat ini? Tindakan ini tidak dapat dibatalkan."
+      : "Clear all demo job history from this device? This action cannot be undone.";
+    if (!window.confirm(message)) return;
     try {
       localStorage.removeItem(HISTORY_KEY);
       renderJobHistory();
-      setStatus("Demo job history cleared from this browser.");
-    } catch (error) { setStatus("Could not clear browser history storage."); }
+      setStatus(isIndonesian
+        ? "Seluruh riwayat job demo telah dihapus dari perangkat ini."
+        : "All demo job history has been cleared from this device.");
+    } catch (error) {
+      setStatus(isIndonesian
+        ? "Riwayat job tidak dapat dihapus dari penyimpanan browser."
+        : "Could not clear browser history storage.");
+    }
   });
   [historySearch, historyStatus, historySort].forEach(control => control.addEventListener(control === historySearch ? "input" : "change", renderJobHistory));
   renderJobHistory();
