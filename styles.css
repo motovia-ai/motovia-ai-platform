@@ -316,3 +316,37 @@ body.light-theme .hero h1 span{
 body.light-theme .hero-lead{color:#c4d1df !important;-webkit-text-fill-color:#c4d1df !important}
 body.light-theme .hero-proof,
 body.light-theme .hero-bottom{color:#a9bfd0 !important;-webkit-text-fill-color:#a9bfd0 !important}
+
+
+/* Brand wordmark contrast fix V5: keep MOTOVIA and AI fully opaque in every theme. */
+body.light-theme .brand,
+body.light-theme .site-header .brand,
+body.light-theme .site-footer .brand{
+  opacity:1 !important;
+  visibility:visible !important;
+  filter:none !important;
+  mix-blend-mode:normal !important;
+}
+body.light-theme .brand .brand-name,
+body.light-theme .site-header .brand .brand-name,
+body.light-theme .site-footer .brand .brand-name{
+  display:inline-block !important;
+  color:#f4f7fb !important;
+  -webkit-text-fill-color:#f4f7fb !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  filter:none !important;
+  mix-blend-mode:normal !important;
+  text-shadow:0 0 1px #f4f7fb !important;
+}
+body.light-theme .brand .brand-name > span,
+body.light-theme .site-header .brand .brand-name > span,
+body.light-theme .site-footer .brand .brand-name > span{
+  color:#55dff4 !important;
+  -webkit-text-fill-color:#55dff4 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  filter:none !important;
+  mix-blend-mode:normal !important;
+  text-shadow:0 0 1px #55dff4 !important;
+}
