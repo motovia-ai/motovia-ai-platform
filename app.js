@@ -289,9 +289,19 @@
       deleteButton.textContent = "Delete";
       deleteButton.setAttribute("aria-label", "Delete job " + job.id);
       deleteButton.addEventListener("click", () => {
+        const language = readDemoProfile().language;
+        const prompt = language === "id"
+          ? "Hapus job demo ini dari riwayat pada perangkat ini? Tindakan ini tidak dapat dibatalkan."
+          : "Delete this demo job from the history on this device? This action cannot be undone.";
+        if (!window.confirm(prompt)) return;
         const remaining = readJobHistory().filter(item => item.id !== job.id);
-        try { localStorage.setItem(HISTORY_KEY, JSON.stringify(remaining)); renderJobHistory(); setStatus("Selected demo job removed from this browser."); }
-        catch (error) { setStatus("Could not update browser job history."); }
+        try {
+          localStorage.setItem(HISTORY_KEY, JSON.stringify(remaining));
+          renderJobHistory();
+          setStatus(language === "id" ? "Job demo berhasil dihapus dari perangkat ini." : "Demo job removed from this device.");
+        } catch (error) {
+          setStatus(language === "id" ? "Riwayat job tidak dapat diperbarui di browser ini." : "Could not update browser job history.");
+        }
       });
       const actions = document.createElement("div");
       actions.className = "history-actions";
